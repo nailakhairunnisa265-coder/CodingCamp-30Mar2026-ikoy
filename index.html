@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-theme="light">
+
+  <header>
+    <h1>Expense Tracker</h1>
+    <!-- Theme Toggle (Requirement 5.1) -->
+    <section id="theme-toggle-section" aria-label="Theme toggle">
+      <button id="theme-toggle" type="button" aria-pressed="false">
+        Toggle Dark Mode
+      </button>
+    </section>
+  </header>
+
+  <main>
+
+    <!-- Expense Form (Requirement 1.1) -->
+    <section id="expense-form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add Expense</h2>
+      <form id="expense-form" novalidate>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <input
+            type="text"
+            id="description"
+            name="description"
+            aria-describedby="description-error"
+            autocomplete="off"
+          />
+          <span id="description-error" class="error-message" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="amount">Amount</label>
+          <input
+            type="number"
+            id="amount"
+            name="amount"
+            min="0.01"
+            step="0.01"
+            aria-describedby="amount-error"
+          />
+          <span id="amount-error" class="error-message" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select
+            id="category"
+            name="category"
+            aria-describedby="category-error"
+          >
+            <option value="">-- Select a category --</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Health">Health</option>
+            <option value="Other">Other</option>
+          </select>
+          <span id="category-error" class="error-message" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input
+            type="date"
+            id="date"
+            name="date"
+            aria-describedby="date-error"
+          />
+          <span id="date-error" class="error-message" role="alert" aria-live="polite"></span>
+        </div>
+
+        <button type="submit">Add Expense</button>
+      </form>
+    </section>
+
+    <!-- Expense List (Requirement 2.1) -->
+    <section id="expense-list-section" aria-labelledby="list-heading">
+      <h2 id="list-heading">Expenses</h2>
+      <div id="expense-list">
+        <!-- Expense rows rendered here by app.js -->
+      </div>
+    </section>
+
+    <!-- Monthly Summary (Requirement 3.1) -->
+    <section id="monthly-summary-section" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Monthly Summary</h2>
+      <div class="form-group">
+        <label for="month-selector">Select Month</label>
+        <select id="month-selector" aria-label="Select month for summary">
+          <!-- Options populated by app.js -->
+        </select>
+      </div>
+      <div id="monthly-summary-content">
+        <!-- Summary content rendered here by app.js -->
+      </div>
+    </section>
+
+    <!-- Expense Chart (Requirement 1.1) -->
+    <section id="chart-section" aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Expense Chart</h2>
+      <div class="form-group">
+        <label for="chart-month-selector">Select Month</label>
+        <select id="chart-month-selector" aria-label="Select month for chart"></select>
+      </div>
+      <div id="chart-container">
+        <canvas id="expense-chart"
+                aria-label="Bar chart of expenses by category"
+                role="img">
+        </canvas>
+        <p id="chart-empty-message" class="empty-message" hidden></p>
+      </div>
+      <!-- Visually hidden summary table for screen readers (Req 5.2) -->
+      <table id="chart-summary-table" class="sr-only" aria-label="Chart data summary">
+        <thead><tr><th>Category</th><th>Amount</th></tr></thead>
+        <tbody id="chart-summary-body"></tbody>
+      </table>
+    </section>
+
+    <!-- Spending Limit Widget (Requirement 4.1) -->
+    <section id="spending-limit-section" aria-labelledby="limit-heading">
+      <h2 id="limit-heading">Spending Limit</h2>
+      <div class="form-group">
+        <label for="limit-input">Monthly Limit</label>
+        <input
+          type="number"
+          id="limit-input"
+          name="limit"
+          min="0.01"
+          step="0.01"
+          aria-describedby="limit-error"
+          placeholder="Enter spending limit"
+        />
+        <span id="limit-error" class="error-message" role="alert" aria-live="polite"></span>
+      </div>
+      <button id="limit-save" type="button">Save Limit</button>
+      <div id="limit-status" aria-live="polite">
+        <!-- Limit status and warning rendered here by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

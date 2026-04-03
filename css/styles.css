@@ -1,0 +1,509 @@
+/* css/styles.css */
+
+/* ============================================================
+   1. CSS Custom Properties (Light Theme)
+   ============================================================ */
+:root {
+  /* Colors */
+  --color-bg: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-border: #d1d5db;
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-warning-bg: #fef3c7;
+  --color-warning-border: #f59e0b;
+  --color-warning-text: #92400e;
+  --color-header-bg: #1e3a5f;
+  --color-header-text: #ffffff;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  /* Typography */
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --line-height: 1.5;
+
+  /* Borders & Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --border-width: 1px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+}
+
+/* ============================================================
+   2. Dark Theme Overrides (Req 5.2)
+   ============================================================ */
+[data-theme="dark"] {
+  --color-bg: #111827;
+  --color-surface: #1f2937;
+  --color-border: #374151;
+  --color-text: #f9fafb;
+  --color-text-muted: #9ca3af;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #60a5fa;
+  --color-danger: #f87171;
+  --color-danger-hover: #fca5a5;
+  --color-warning-bg: #451a03;
+  --color-warning-border: #d97706;
+  --color-warning-text: #fcd34d;
+  --color-header-bg: #0f172a;
+  --color-header-text: #f1f5f9;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================================
+   3. Base Reset & Body
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ============================================================
+   4. Header
+   ============================================================ */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-xl);
+  background-color: var(--color-header-bg);
+  color: var(--color-header-text);
+  box-shadow: var(--shadow-sm);
+}
+
+header h1 {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+#theme-toggle-section {
+  display: flex;
+  align-items: center;
+}
+
+/* Theme toggle button */
+#theme-toggle {
+  padding: var(--space-sm) var(--space-md);
+  background-color: transparent;
+  color: var(--color-header-text);
+  border: var(--border-width) solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+#theme-toggle:hover,
+#theme-toggle:focus-visible {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.7);
+  outline: none;
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   5. Main Layout — Sections Stacked, Centered
+   ============================================================ */
+main {
+  max-width: 760px;
+  margin: var(--space-xl) auto;
+  padding: 0 var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+main section {
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+main section h2 {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+  color: var(--color-text);
+}
+
+/* ============================================================
+   6. Form Styles
+   ============================================================ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.form-group label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+  appearance: auto;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+[data-theme="dark"] .form-group input:focus,
+[data-theme="dark"] .form-group select:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* Submit / action buttons */
+#expense-form button[type="submit"],
+#limit-save {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#expense-form button[type="submit"]:hover,
+#limit-save:hover {
+  background-color: var(--color-primary-hover);
+}
+
+#expense-form button[type="submit"]:focus-visible,
+#limit-save:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   7. Expense List
+   ============================================================ */
+#expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.expense-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  transition: background-color 0.2s ease;
+}
+
+.expense-description {
+  flex: 2;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expense-amount {
+  flex: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.expense-category {
+  flex: 1;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.expense-date {
+  flex: 1;
+  color: var(--color-text-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.delete-btn {
+  flex-shrink: 0;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family);
+  color: #ffffff;
+  background-color: var(--color-danger);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.delete-btn:hover {
+  background-color: var(--color-danger-hover);
+}
+
+.delete-btn:focus-visible {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   8. Monthly Summary
+   ============================================================ */
+#monthly-summary-section .form-group {
+  margin-bottom: var(--space-md);
+}
+
+.summary-total {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+}
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.summary-table th,
+.summary-table td {
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.summary-table th {
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.summary-table td:last-child,
+.summary-table th:last-child {
+  text-align: right;
+}
+
+.summary-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.summary-table tbody tr:hover {
+  background-color: var(--color-bg);
+}
+
+/* ============================================================
+   9. Spending Limit — Warning State
+   ============================================================ */
+#limit-save {
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+#limit-status {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--space-sm);
+}
+
+/* Warning state applied to the section by JS */
+.limit-warning {
+  border-color: var(--color-warning-border) !important;
+  background-color: var(--color-warning-bg) !important;
+}
+
+.warning-text {
+  color: var(--color-warning-text);
+  font-weight: 600;
+}
+
+/* ============================================================
+   10. Inline Validation Errors
+   ============================================================ */
+.error-message {
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+  min-height: 1.2em;
+  display: block;
+}
+
+/* ============================================================
+   11. Empty State Placeholder
+   ============================================================ */
+.empty-message {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  text-align: center;
+  padding: var(--space-md) 0;
+}
+
+/* ============================================================
+   12. Chart Section
+   ============================================================ */
+#chart-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+#chart-container {
+  position: relative;
+  width: 100%;
+}
+
+#expense-chart {
+  width: 100%;
+  height: 260px;
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   13. Responsive — Mobile (max-width: 600px)
+   ============================================================ */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+  }
+
+  main {
+    margin: var(--space-md) auto;
+    padding: 0 var(--space-sm);
+    gap: var(--space-md);
+  }
+
+  main section {
+    padding: var(--space-md);
+  }
+
+  /* Stack expense rows vertically on mobile */
+  .expense-row {
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .expense-description {
+    flex: 1 1 100%;
+    white-space: normal;
+  }
+
+  .expense-amount {
+    flex: 1 1 auto;
+    text-align: left;
+  }
+
+  .expense-category {
+    flex: 1 1 auto;
+    text-align: left;
+  }
+
+  .expense-date {
+    flex: 1 1 auto;
+    text-align: left;
+  }
+
+  .delete-btn {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+
+  /* Full-width inputs on mobile */
+  .form-group input,
+  .form-group select {
+    width: 100%;
+  }
+
+  #expense-form button[type="submit"],
+  #limit-save {
+    width: 100%;
+    text-align: center;
+  }
+
+  .summary-table {
+    font-size: 0.8rem;
+  }
+
+  .summary-table th,
+  .summary-table td {
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  #expense-chart {
+    height: 180px;
+  }
+}
